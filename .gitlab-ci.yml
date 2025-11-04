@@ -1,0 +1,23 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build_job:
+  stage: build
+  script:
+    - echo "Building the project..."
+    - mkdir build
+    - cp app.js build/
+
+test_job:
+  stage: test
+  script:
+    - echo "Running tests..."
+    - node --check app.js
+
+deploy_job:
+  stage: deploy
+  script:
+    - echo "Deploying application..."
+    - echo "Application deployed successfully!"
